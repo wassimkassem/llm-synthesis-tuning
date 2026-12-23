@@ -9,6 +9,7 @@
 \input{stats.tex}
 \input{stats2.tex}
 \input{stats3.tex}
+\input{stats_a6.tex}
 \makeatletter\newcommand{\tinput}[1]{\@@input #1 }\makeatother
 \newcommand{\knob}[1]{\texttt{\detokenize{#1}}}
 \setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
@@ -32,8 +33,12 @@ envelope, TPE with frozen report-reading rules, TPE with bounds from Claude Sonn
 placebo that feeds the model another run's reports. Across \nruns{} runs (\ntrials{} trials, \nunique{} unique
 syntheses, \synthhours{} synthesis hours, no tool errors) the dominant effect is the search space: all \nbelowninety{}
 designs with $J<0.90$ use an optimization effort below the expert range, and TPE over the envelope beats TPE in the
-seed range by 0.028 in mean $J$ (3.0\%; 95\% bootstrap interval of the difference [\cilotwoE, \cihitwoE]). The LLM
-widens the clock range on its own but is level with TPE on average, and the rules are worse. The placebo shows that
+seed range by 0.028 in mean $J$ (3.0\%; 95\% bootstrap interval of the difference [\cilotwoE, \cihitwoE]). Against the
+default flow ($J=1$), the baseline of every comparison here, TPE in the seed range is \gainAtwo\% better and TPE over the
+envelope \gainAtwoE\% better. The LLM
+widens the clock range on its own but is level with TPE on average, and the rules are worse. A follow-up arm that starts the same LLM proposer from
+the envelope reaches \gainAsix\% over the default flow: \sixpctfour\% better than the same proposer started from the seed range, and
+level with TPE over the envelope. The placebo shows that
 the model acts on report content, follows misleading reports, and does not need its own run's reports. Routing \sbn{} netlists at TT and at three corners
 shows the synthesis objective to be a weak proxy (Spearman $\rho=\sbTrhoJ$): routing erases most delay differences, a
 transition limit that synthesis barely penalized drives cell area, and the LLM's designs route best.
@@ -91,7 +96,7 @@ of a commercial synthesis tool and issues optimization commands \cite{synact}.
 \cite{llmhpo}, defined the space a Bayesian optimizer then searches \cite{kannan}, and adapted the space of an
 LLM-assisted TPE sampler during a run \cite{sllmbo}. These works evaluate the LLM against numeric baselines. We restrict
 the model to bounds over a fixed sampler and add a rule arm and a placebo arm, which isolate the effect of the report
-content (positioning table in the supplement).
+content (positioning table in the appendix).
 
 \section{Experimental Setup}\label{sec:setup}
 
@@ -121,7 +126,7 @@ rerun reproduced area and cell count exactly.
 
 \subsection{Pilot studies and freeze}
 Two pilots (21 trials) fixed the reference, the constraints and the ranges before any production run.
-The period sweep at reference efforts (supplement, Fig.~S1) shows the structure. The achieved delay stops improving near 334\,ps
+The period sweep at reference efforts (appendix, Fig.~S1) shows the structure. The achieved delay stops improving near 334\,ps
 however hard the clock is pushed, and the response is bimodal: an over-constrained optimum near $T=300$\,ps
 ($J=0.915$) and a relaxed one near 420\,ps ($J=0.993$), separated by a ridge at 340--360\,ps where the tool misses
 timing without shortening the critical path ($J\approx1.04$). Over-constrained trials took 18--24\,min, relaxed ones
@@ -209,7 +214,14 @@ bounds: Anthropic Messages API, model \knob{claude-sonnet-5-5}, one JSON object 
 rationale. The system prompt states the objective, the grids, the contiguity rule and that ten runs are weak
 evidence. \textbf{A5} is A4 with one change: each window of summaries comes from another A4 seed at the same update
 index (donor $(s+1)\bmod 5$), while the run keeps its own bounds. If A4 benefits from reading its own reports, A5
-should lose that benefit.
+should lose that benefit. \textbf{A6} (added after the project presentation, following the feedback there) is A4 with one
+change: the proposer starts from the envelope instead of the seed range. Same model, prompt, trust region, seeds and
+budget; at equal seed its first \sixshared{} trials are those of A2E, so A6 pairs with A2E the way A4 pairs with A2.
+
+\textbf{Baseline.} Every result is reported against the \emph{default flow}: the reference configuration of
+Section~\ref{sec:setup} (course-default efforts at the 380\,ps constraint), which is what the tools produce without
+tuning. It defines $A_0$ and $T_0$, so the default flow scores $J=1$ exactly and $100\,(1-J)$ is the improvement over it
+in percent. A2 is the numeric control for the bounded arms.
 
 \section{Evaluation Methodology}\label{sec:eval}
 The budget is $N=60$ Genus trials per run, with 5 updates per proposer run. The primary metric is the best $J$ found.
@@ -254,6 +266,33 @@ Arm & Comparison & $n$ & $\Delta$ mean $J$ & 95\% interval \\
 \end{tabular}
 \end{table}
 
+\subsection{Comparison to the default-flow baseline}\label{sec:baseline}
+Table~\ref{tab:baseline} places every arm against the untuned default flow. In synthesis every arm improves on it:
+by \gainAthree\% (A3) to \gainAsix\% (A6) in mean $J$, and by \gainbestdesign\% for the best single design of the study
+($J=\bestdesignJ$). The two arms that search the envelope (A2E, A6) are 1.9 to 4.5 points ahead of every arm that starts in
+the seed range. The dashed line in Figs.~\ref{fig:curves} and~\ref{fig:asix} is this baseline: all arms are below it
+within the 12 shared startup trials. After place and route at TT the arms are still 0.2--5.7\% better than the
+routed default design. With three corners every arm is \emph{worse} than the routed default (5.6--33.1\%): designs
+tuned for a wire-free synthesis objective pay for it once slow-corner timing has to be closed
+(Section~\ref{sec:stageb}). A6 was not routed.
+
+\begin{table}[t]
+\caption{Every arm against the default-flow baseline (mean of 5 seeds). Gain $=100\,(1-J)$ in percent; negative means
+worse than the default flow. Routed cost $J_B$ is normalized to the routed default design of the same campaign.
+n/r: not routed.}
+\label{tab:baseline}
+\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Synthesis} & \multicolumn{2}{c}{Routed, TT} & \multicolumn{2}{c}{Routed, 3 corners} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Arm & $J$ & Gain & $J_B$ & Gain & $J_B$ & Gain \\
+\midrule
+\tinput{tables/baseline.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Overall comparison (RQ1)}
 Tables~\ref{tab:arms}--\ref{tab:seeds} and Fig.~\ref{fig:curves}. TPE over the envelope (A2E, mean \meanAtwoE)
 is the best arm: its worst seed (\worstAtwoE) beats the best A2 seed (\bestAtwo), and its interval against A2
@@ -262,7 +301,7 @@ range, random sampling beats TPE (\meanAtwo) on paired seeds. The LLM arm A4 (\m
 average, with a large spread (s.d.\ \sdfour): better on \pairfourbetter{} of \pairfourn{} paired seeds, equal on one,
 worse on \pairfourworse. The rule arm A3 (\meanAthree) is worse than A2 on \pairthreeworse{} of \pairthreen{} paired
 seeds; its interval just includes zero. The placebo A5 (\meanAfive, \nAfive{} seeds) is discussed in
-Section~\ref{sec:llm}. Against wall-clock time the ordering holds (supplement, Fig.~S3).
+Section~\ref{sec:llm}. Against wall-clock time the ordering holds (appendix, Fig.~S3).
 
 \begin{table}[t]
 \caption{Best $J$ per seed. All arms except A2E share their first 12 trials at equal seed. A5 seed $s$ reads the
@@ -279,17 +318,17 @@ reports of A4 seed $(s+1)\bmod 5$. Bold: best in row.}
 \label{fig:curves}
 \end{figure}
 
-\textbf{Efficiency and $N^*$.} Run equivalence is plotted in the supplement (Fig.~S5). It is noisy before trial 30, where medians
+\textbf{Efficiency and $N^*$.} Run equivalence is plotted in the appendix (Fig.~S5). It is noisy before trial 30, where medians
 of step functions cross. From trial \ScensAtwoE{} on, A2's median never
 reaches A2E's within the budget; the same holds for A5 from trial \ScensAfive, A4 from \ScensAfour{} and A1 from
 \ScensAone. Our proposed crossover budget $N^*$ (past which $S\le1.05$) is therefore not identifiable within 60 trials: no
 arm had stopped paying when the budget ran out. For
-A3, $S<1$ from trial \SbelowAthree{} on, so the rules never paid. Time to target (supplement, Table~S3) agrees:
+A3, $S<1$ from trial \SbelowAthree{} on, so the rules never paid. Time to target (appendix, Table~S3) agrees:
 A2E reached $J\le0.92$ in all 5 seeds, A2 in \tttninetwotwo.
 
 
 \subsection{Why the space dominates}\label{sec:space}
-Fig.~\ref{fig:landscape} and the best design of each arm (supplement, Table~S2) locate the good designs. Of the \nbelowninety{} unique designs
+Fig.~\ref{fig:landscape} and the best design of each arm (appendix, Table~S2) locate the good designs. Of the \nbelowninety{} unique designs
 with $J<0.90$, \ninsideninety{} lie inside the seed range. All \outoptninety{} use \knob{OPT_EFF} = medium, below the
 seed's \{high, extreme\}; \outclkninety{} also use a clock below 300\,ps and \outleakninety{} a leakage effort above
 the seed's. Effort is the common factor, not the clock: the best design (A5, $J=\bestAfive$) sits on the 300\,ps seed
@@ -316,7 +355,7 @@ Knob & Level & $n$ & Median $J$ & Best $J$ & Med.\ $A$ & Med.\ $D$ \\
 \end{table}
 
 Inside the seed range, random sampling (A1, \nArandomuniq{} unique trials) shows one strong marginal effect,
-retiming (median $J$ \retimeonmed{} on, \retimeoffmed{} off; supplement, Fig.~S2), and TPE learns to avoid it: after
+retiming (median $J$ \retimeonmed{} on, \retimeoffmed{} off; appendix, Fig.~S2), and TPE learns to avoid it: after
 startup 1--15\% of its trials retime, against \retimeone\% for random search. Random search still wins in the seed range because TPE concentrates on the 300\,ps floor
 (\failtwo\% of its trials after startup miss timing, against \failone\% for random), while random sampling keeps
 visiting the timing-clean region near 341\,ps, where two A1 seeds ended.
@@ -367,12 +406,57 @@ so they sent the model byte-identical prompts. The \nsameprompt{} pairs of propo
 clock window but differ in \samepromptdiff{} of the eight ranges. The API rejects a temperature setting for this
 model, so this variance cannot be switched off. It matters: at update 4, A5 seed 0 received exactly the window that
 led A4 seed 1 to keep \knob{OPT_EFF} at \{high, extreme\}, and instead ``\emph{replaced extreme with medium to test the
-cheaper direction}''. That run found the best design of the study ($J=\bestAfive$, medium effort at 300\,ps). Across
+cheaper direction}''. That run found the best design of the six original arms ($J=\bestAfive$, medium effort at 300\,ps). Across
 all \upsfive{} A5 and \upsfour{} A4 updates, this is one of only \optmedfive{} proposals that opened the lower effort
 level.
 
 \textbf{Cost.} A4 and A5 made \callsfour{} and \callsfive{} calls (no fallbacks; median latency \latfour\,s), against
 2--11\,h of synthesis wall time per run.
+
+\subsection{The LLM proposer from the envelope (A6)}\label{sec:asix}
+A4 confounds two things: what the proposer does and where it starts. A6 removes the second. Five runs
+(\sixtrials{} trials, \sixnew{} new syntheses, no tool errors, \sixfallbacks{} fallbacks, \sixrejected{} rejected
+proposals) give a mean best $J$ of \meanAsix{} (Table~\ref{tab:asix}, Fig.~\ref{fig:asix}).
+
+\emph{The starting space decides.} The same proposer is \sixpctfour\% better from the envelope than from the seed range
+(A6 $-$ A4 $=$ \dsixfour, 95\% interval [\cilosixfour, \cihisixfour], better on \sixbetterfour{} of 5 seeds). This is the
+paper's main effect reproduced with the LLM in the loop instead of plain TPE.
+
+\emph{The proposer neither helps nor hurts once the space is right.} Against A2E, which shares its startup trials,
+A6 is level (\dsixtwoE, [\cilosixtwoE, \cihisixtwoE]; better on \sixbettertwoE{} of 5 seeds).
+
+\emph{It kept the region the seed range excludes.} In A4 the model opened an optimization effort below
+\knob{high} in 0 of 25 updates. Starting with all levels available, it kept \knob{medium} in \sixkeptmed{} of
+\sixups{} updates and dropped \knob{extreme} in all 5 runs. Final clock windows run from \sixclklo\,ps to
+\sixclkhi\,ps, straddling the seed floor of 300\,ps, and final volumes are \sixvolmin--\sixvolmax\% of the envelope.
+The best design of every seed uses \knob{OPT_EFF} = medium without retiming, and \sixbestbelowseed{} of 5 lie below the
+seed floor of 300\,ps. The model does not open a level it has no evidence for, but it keeps one whose results it has
+seen: the blind spot of A4 was inherited from the seed range, not from the model.
+
+\begin{table}[t]
+\caption{Best $J$ per seed for the seed-range pair (A2, A4) and the envelope pair (A2E, A6). A4 and A6 use the same
+LLM proposer.}
+\label{tab:asix}
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Seed range} & \multicolumn{2}{c}{Envelope} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Seed & A2 TPE & A4 LLM & A2E TPE & A6 LLM \\
+\midrule
+\tinput{tables/a6_seeds.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{img/a6.pdf}
+\caption{Follow-up arm A6. Left: median best-so-far $J$ against the default-flow baseline (dashed); solid lines search
+the envelope, broken lines start in the seed range. Right: A6 clock-period bounds per seed over the five updates
+(update 0 is the envelope; shaded: seed range).}
+\label{fig:asix}
+\end{figure*}
 
 \subsection{Place and route (Stage B)}\label{sec:stageb}
 We placed and routed \sbn{} netlists (the best design of every run, the top three of each arm and the reference)
@@ -438,7 +522,8 @@ advantage and does not survive routing.
 
 \textbf{RQ2.} The model beats these rules in mean $J$ (\meanAfour{} against \meanAthree) and widened the clock range
 on its own, but both were led into the slow basin by early windows on two of five seeds. Neither beats TPE over the
-full space. After routing, the model's designs hold up best (Section~\ref{sec:stageb}), a side effect of its wider
+full space. Started from the full space (A6), the model matches TPE there and keeps the lower effort level, so its
+shortfall in A4 is a property of the starting range. After routing, the model's designs hold up best (Section~\ref{sec:stageb}), a side effect of its wider
 transition windows; it never saw routing data.
 
 \textbf{RQ3.} The model reads per-run facts correctly and acts on them: placebo runs follow their donor's
@@ -463,20 +548,20 @@ range is one expert's choice.
 \textbf{Deviations from the proposal.} Envelope $[240,600]$\,ps instead of $[0.8,2.2]\,T_{\mathrm{ref}}$, and
 \knob{auto_ungroup} without \knob{hier}, from pilot data; proposers see run settings. The proposal's rules raised the
 floor on negative slack, which this objective rewards, so they were replaced before production. A2E, A5 and the
-transition-limit analysis were added; the labeling study was dropped as uninformative (one dominant path group).
+transition-limit analysis were added, and A6 and the baseline table after the presentation; the labeling study was dropped as uninformative (one dominant path group).
 
 \section{Conclusion}
 Restricting a tuner's search space is not free. On AES/ASAP7 the expert seed range cost TPE 0.028 in mean $J$ (3.0\%),
 because the best designs combine an over-constrained clock with lower, not higher, optimization effort. An LLM reading
 the reports widened the clock range on its own, which frozen rules rarely did, but it opened the lower effort level
-only \optmedfive{} times in 50 updates, and its decisions vary on identical evidence. The best design of the study came from one of
-those decisions. After place and route the synthesis ranking barely holds ($\rho=\sbTrhoJ$), a transition limit that
+only \optmedfive{} times in 50 updates, and its decisions vary on identical evidence. Started from the envelope instead, the same model kept that level in every update and reached \gainAsix\% over the
+default flow, level with TPE over the envelope (\gainAtwoE\%) and \sixpctfour\% better than from the seed range. After place and route the synthesis ranking barely holds ($\rho=\sbTrhoJ$), a transition limit that
 synthesis barely penalized drives area, and the model's designs route best. Future work: a second design, an objective
 measured after routing, proposers that inject exploration and aggregate repeated queries, and the bandit portfolio
 over proposers from our proposal.
 
 \textbf{Contributions.} W.~Kassem: flow bring-up and pilots, harness and cache, arms A1, A2, A2E and A3, A5
-integration, Stage B, production runs, analysis and writing. X.~Chen: LLM proposer and its tests (A4), the placebo
+integration, Stage B, production runs, the A6 follow-up, analysis and writing. X.~Chen: LLM proposer and its tests (A4), the placebo
 design (A5), first A3 draft.
 
 \textbf{Artifacts.} Harness, proposers, logs of every trial and model call, Stage B metrics, and the scripts that

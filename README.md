@@ -6,7 +6,7 @@
 
 Wassim Kassem and Xingcan Chen · Department of Electrical Engineering, Columbia University · EECS E6693, Fall 2026
 
-[Paper (6 pages)](paper/vertex_final_report.pdf) · [Supplement](paper/supplement.pdf) · [Slides (PDF)](presentation/vertex_final_presentation.pdf) · [Slides (PowerPoint)](presentation/vertex_final_presentation.pptx)
+[Paper with appendix](paper/vertex_final_report_with_appendix.pdf) · [Paper only](paper/vertex_final_report.pdf) · [Appendix only](paper/supplement.pdf) · [Slides (PDF)](presentation/vertex_final_presentation.pdf) · [Slides (PowerPoint)](presentation/vertex_final_presentation.pptx)
 
 ---
 
@@ -14,17 +14,20 @@ Recent work puts large language models inside EDA tuning loops and lets the mode
 
 | At a glance | |
 |---|---|
-| Tuning runs | 30 (6 arms × 5 seeds, 60 trials each) |
+| Tuning runs | 30 (6 arms × 5 seeds, 60 trials each), plus 5 follow-up runs for arm A6 (300 trials, 233 new syntheses) |
 | Trials | 1,800 (1,480 unique syntheses, 478 synthesis hours, 0 tool errors) |
 | Routed designs | 70 (35 netlists × 2 place-and-route campaigns, 195 router hours) |
 | Tools | Cadence Genus and Innovus 21.16, ASAP7 RVT, Optuna 3.3 TPE, Claude Sonnet |
 
 ## What we found
 
+Every result is measured against the **default flow**: the untuned reference configuration, which scores J = 1 by definition. In synthesis the arms are 6.4% to 10.9% better than it (table under Results).
+
 1. **The search space mattered more than any proposer.** TPE over the full envelope (A2E) beat TPE in the expert seed range (A2) by 0.028 in mean J, or 3.0% (95% bootstrap interval of the difference [−0.041, −0.014]). A2E's worst seed (0.9127) beat A2's best (0.9156). All 27 designs with J < 0.90 use an optimization effort below the expert range, and none of them lies inside the seed range.
 2. **The LLM was level with plain TPE.** A4 against A2: −0.0011 [−0.0107, +0.0122]. It lowered the clock floor below the seed range on its own in 11 of 25 updates, but in 0 of 25 updates did it open an optimization effort below `high`, which is where the best designs were.
-3. **The model does act on the reports, including misleading ones.** Placebo runs (A5) read the reports of a different A4 run. Their final clock windows ended within 17 ps of their donor's in all five seeds, while two of them sat 231 and 248 ps away from where the same seed went on its own reports. Five byte-identical prompts returned bounds that differed in 2 to 4 of the 8 ranges.
-4. **Synthesis J is a weak proxy for routed J.** Spearman ρ between synthesis J and routed J is 0.21 at TT. At TT, routed delay collapses to 410 to 460 ps for every design, so routed J follows area, and area growth is driven by the transition limit (ρ between `max_trans_frac` and routed J: −0.73 at TT, −0.90 with three corners). After routing, the LLM arm has the lowest mean J in both campaigns; its paired interval against A2 excludes zero only with three corners.
+3. **Started from the full envelope, the same LLM is level with TPE there and 3.6% better than from the seed range.** Follow-up arm A6: mean J 0.8908. A6 against A4 (same proposer, seed range): −0.0331 [−0.0443, −0.0244]. A6 against A2E: −0.0064 [−0.0215, +0.0138]. The model kept the lower optimization effort in 25 of 25 updates, so its shortfall in A4 came from the starting range, not from the model.
+4. **The model does act on the reports, including misleading ones.** Placebo runs (A5) read the reports of a different A4 run. Their final clock windows ended within 17 ps of their donor's in all five seeds, while two of them sat 231 and 248 ps away from where the same seed went on its own reports. Five byte-identical prompts returned bounds that differed in 2 to 4 of the 8 ranges.
+5. **Synthesis J is a weak proxy for routed J.** Spearman ρ between synthesis J and routed J is 0.21 at TT. At TT, routed delay collapses to 410 to 460 ps for every design, so routed J follows area, and area growth is driven by the transition limit (ρ between `max_trans_frac` and routed J: −0.73 at TT, −0.90 with three corners). After routing, the LLM arm has the lowest mean J in both campaigns; its paired interval against A2 excludes zero only with three corners.
 
 ## Setup
 
@@ -59,12 +62,30 @@ A is cell area and D<sub>eff</sub> the delay the design achieved. A run that mis
 | A3 | TPE | Moved by three frozen report-reading rules |
 | A4 | TPE | Moved by Claude Sonnet reading the last ten report summaries |
 | A5 | TPE | Moved by Claude Sonnet reading another A4 run's reports (placebo) |
+| A6 | TPE | A4's proposer started from the full envelope (follow-up arm, added after the project presentation) |
 
 <p align="center"><img src="docs/slides/slide-05.png" alt="Search loop" width="100%"></p>
 
 The proposer never sees an objective value and never names a configuration. Every proposal passes a validator (envelope, contiguous level lists) and a trust region before TPE uses it.
 
 ## Results
+
+### Against the default-flow baseline
+
+Mean of 5 seeds. Gain is 100 × (1 − J) in percent; negative means worse than the default flow. Routed J<sub>B</sub> is normalized to the routed default design of the same campaign. A6 was not routed.
+
+| Arm | J synthesis | Gain | J<sub>B</sub> routed, TT | Gain | J<sub>B</sub> routed, 3 corners | Gain |
+|---|---|---|---|---|---|---|
+| Default flow | 1.0000 | | 1.000 | | 1.000 | |
+| A1 Random | 0.9161 | 8.4 | 0.998 | 0.2 | 1.331 | −33.1 |
+| A2 TPE | 0.9250 | 7.5 | 0.960 | 4.0 | 1.141 | −14.1 |
+| A2E TPE, envelope | 0.8972 | 10.3 | 0.958 | 4.2 | 1.094 | −9.4 |
+| A3 TPE + rules | 0.9364 | 6.4 | 0.988 | 1.2 | 1.286 | −28.6 |
+| A4 TPE + LLM | 0.9238 | 7.6 | 0.943 | 5.7 | 1.056 | −5.6 |
+| A5 TPE + LLM, placebo | 0.9184 | 8.2 | 0.949 | 5.1 | 1.108 | −10.8 |
+| **A6 TPE + LLM, envelope** | **0.8908** | **10.9** | not routed | | not routed | |
+
+In synthesis every arm beats the default flow, and the two arms that search the envelope are 1.9 to 4.5 points ahead of the rest. After routing at TT the arms are still 0.2% to 5.7% better than the routed default. With three corners every arm is worse than the routed default: designs tuned for a wire-free synthesis objective pay for it once slow-corner timing has to be closed.
 
 ### Stage A: synthesis
 
@@ -82,12 +103,30 @@ Best J after 60 trials, 5 seeds per arm.
 Intervals are bootstrap intervals of the mean difference, paired by seed (A2E unpaired). With 5 seeds they are descriptive; we claim no significance tests.
 
 <p align="center"><img src="docs/figures/fig_convergence.png" alt="Convergence by trials and by wall clock" width="100%"></p>
-<p align="center"><sub><b>Convergence.</b> Median best-so-far J across seeds, (a) by trial (dotted line: first bounds update) and (b) by wall-clock hours (sum of synchronous batch times).</sub></p>
+<p align="center"><sub><b>Convergence.</b> Median best-so-far J across seeds, (a) by trial (dotted line: first bounds update; dashed line: default flow, J = 1) and (b) by wall-clock hours (sum of synchronous batch times).</sub></p>
 
 Why the envelope wins: among A2E's 139 over-constrained trials (T ≤ 320 ps, no retiming), medium optimization effort has a median J of 0.908, against 0.930 for high and 0.950 for extreme. Under an unreachable clock, more effort keeps upsizing cells to chase slack it cannot recover.
 
 <p align="center"><img src="docs/figures/fig_bounds.png" alt="Clock-period bounds per seed" width="100%"></p>
 <p align="center"><sub><b>What the proposers did.</b> Clock-period bounds per seed over the five updates (update 0 is the seed range; dotted line: seed floor).</sub></p>
+
+### Follow-up arm A6: the LLM proposer from the full envelope
+
+A4 confounds what the proposer does with where it starts. A6 keeps the model, prompt, trust region, seeds and budget of A4 and changes only the starting bounds. At equal seed its first 12 trials are those of A2E.
+
+| Seed | A2 TPE, seed range | A4 LLM, seed range | A2E TPE, envelope | A6 LLM, envelope |
+|---|---|---|---|---|
+| 0 | 0.9212 | 0.9107 | 0.9094 | **0.8848** |
+| 1 | 0.9156 | 0.9099 | 0.8879 | **0.8771** |
+| 2 | 0.9223 | 0.9088 | 0.8805 | **0.8748** |
+| 3 | 0.9229 | 0.9470 | **0.8954** | 0.9282 |
+| 4 | 0.9429 | 0.9429 | 0.9127 | **0.8890** |
+| Mean | 0.9250 | 0.9238 | 0.8972 | 0.8908 |
+
+<p align="center"><img src="docs/figures/fig_a6.png" alt="Follow-up arm A6" width="100%"></p>
+<p align="center"><sub><b>A6.</b> Left: median best-so-far J against the default-flow baseline (dashed); solid lines search the envelope, broken lines start in the seed range. Right: A6 clock-period bounds per seed over the five updates (update 0 is the envelope; shaded: seed range).</sub></p>
+
+The best design of every A6 seed uses medium optimization effort without retiming, and 3 of 5 lie below the seed floor of 300 ps. In A4 the model opened an effort below `high` in 0 of 25 updates; starting with all levels available it kept `medium` in 25 of 25 and dropped `extreme` in all five runs.
 
 ### Stage B: place and route
 
@@ -123,7 +162,7 @@ The deck is 33 slides with speaker notes, a clickable per-arm explorer and a que
 
 ## Reproduce every number
 
-Everything in the paper and supplement is generated from `data/` by four scripts. No EDA tools are needed.
+Everything in the paper and appendix is generated from `data/` by five scripts. No EDA tools are needed.
 
 ```bash
 pip install matplotlib
@@ -137,15 +176,16 @@ The scripts rewrite `paper/stats*.tex`, `paper/tables/`, `paper/img/` and `paper
 
 | Path | Contents |
 |---|---|
-| `paper/` | LaTeX sources, generated macros and tables, figures, `stageb_results.csv`, and both PDFs |
+| `paper/` | LaTeX sources, generated macros and tables, figures, `stageb_results.csv`, the paper and appendix PDFs, and the two combined |
 | `presentation/` | The final talk as PowerPoint and PDF |
-| `analysis/` | `analyze.py`, `analyze_extra.py`, `analyze_stageb.py`, `analyze_supp.py`: every number, table and figure |
+| `analysis/` | `analyze.py`, `analyze_extra.py`, `analyze_stageb.py`, `analyze_supp.py`, `analyze_a6.py` (follow-up arm and baseline table): every number, table and figure |
 | `code/stagea.py` | One Genus synthesis per configuration: Tcl and SDC generation, report parsing, the objective |
-| `code/tuner.py` | The six arms on Optuna TPE: batches of 4 with constant liar, shared cache, trust region, bounds log |
+| `code/tuner.py` | The six arms and A6 on Optuna TPE: batches of 4 with constant liar, shared cache, trust region, bounds log |
 | `code/rules_provider.py`, `llm_provider.py`, `placebo_provider.py` | The A3, A4 and A5 proposers; `provider_example.py` documents the interface |
 | `code/stageb.py` | Selection, place and route, per-view re-timing and harvest of the Stage B designs (`stageb_v1.py` routed the first 19) |
 | `data/runs/<arm>_s<seed>/` | `trials.jsonl`: every trial with configuration, status, area, achieved delay, WNS, J and runtime. `bounds_log.jsonl` (A3 to A5): every proposal, the validated bounds and rejected attempts |
 | `data/llm_calls_*.jsonl` | Every model call of A4 and A5: system prompt, user message, raw response, latency, tokens |
+| `data/followup_a6/` | Arm A6, kept apart so the six-arm analysis is unchanged: `runs/A6_s<seed>/`, `llm_calls_A6_s*.jsonl`, `logs/` |
 | `data/logs/` | Console output of the tuning runs and the Stage B campaign |
 | `data/stageb/{flow,typ}/` | The two routing campaigns (`flow`: three corners, `typ`: TT only). Per design: configuration, Innovus metrics at import, floorplan, place, CTS and route, a threshold-voltage cell census, and per-view timing |
 | `docs/` | Images used on this page |
@@ -168,6 +208,7 @@ Genus is deterministic in this setup, and a restart replays every finished trial
 
 - One design (AES-128) and one library (ASAP7 RVT).
 - Five seeds per arm. Intervals are descriptive.
+- A6 was added after the six original arms were analyzed, and its designs were not routed.
 - Innovus re-optimizes each netlist toward its own clock, so Stage B compares flows end to end, not netlists in isolation.
 - The trust region, the model and the prompt objective were fixed after the proposal and before the first A4 run.
 

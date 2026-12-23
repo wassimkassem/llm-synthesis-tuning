@@ -120,7 +120,8 @@ for a in ARMS:
     c = med_curve(a)
     ax.plot(xs, c, color=COL[a], lw=1.6, label=f"{a} {NAME[a]}")
 ax.axvline(12, color=MUT, lw=0.6, ls=":")
-ax.set_xlabel("Trials (Genus runs)"); ax.set_ylabel("Median best J so far"); ax.set_ylim(0.87, 1.01); ax.set_xlim(1, 60)
+ax.axhline(1.0, color=INK, lw=0.9, ls="--"); ax.text(59, 1.003, "default flow (J = 1)", ha="right", va="bottom", fontsize=6.5, color=INK)
+ax.set_xlabel("Trials (Genus runs)"); ax.set_ylabel("Median best J so far"); ax.set_ylim(0.87, 1.02); ax.set_xlim(1, 60)
 ax.legend(fontsize=6, loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.22))
 fig.tight_layout(); fig.savefig(OUT / "img" / "curves.pdf"); plt.close(fig)
 

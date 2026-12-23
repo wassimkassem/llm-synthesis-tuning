@@ -7,6 +7,7 @@ python3 analyze.py ../data ../paper
 python3 analyze_extra.py ../data ../paper
 python3 analyze_stageb.py ../data/stageb/flow/trials ../data/stageb/typ/trials ../data/stageb/flow/selection.json ../data ../paper
 python3 analyze_supp.py ../data ../paper
+python3 analyze_a6.py ../data ../data/followup_a6 ../paper   # follow-up arm A6 and the default-flow baseline table
 if [[ "${1:-}" == "--pdf" ]]; then
   cd ../paper
   for doc in vertex_final_report supplement; do pdflatex -interaction=nonstopmode "$doc" >/dev/null; pdflatex -interaction=nonstopmode "$doc" >/dev/null; done

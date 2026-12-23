@@ -6,3 +6,4 @@ __pycache__/
 *.out
 !data/logs/*.out
 *.synctex.gz
+!data/followup_a6/logs/*.out

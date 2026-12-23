@@ -8,6 +8,7 @@ Arms (all share the space, objective, seeds, cache and budget):
   A3  TPE + rule-based bounds        (module rules_provider)
   A4  TPE + LLM-proposed bounds      (module llm_provider)
   A5  A4 fed another seed's reports  (module placebo_provider; placebo control)
+  A6  A4 started from the whole envelope (module llm_provider; pairs with A2E)
 
 A bounds provider is any module exposing
     propose(summaries, current_bounds, feedback=None) -> dict
@@ -74,7 +75,7 @@ SPACE = {   # frozen from pilot 2: seed = closure period +/- ~20%; the reference
 KNOBS = list(SPACE)
 ARMS = {"A1": ("random", None), "A2": ("tpe", None), "A2E": ("tpe", None),
         "A3": ("tpe", "rules_provider"), "A4": ("tpe", "llm_provider"),
-        "A5": ("tpe", "placebo_provider")}
+        "A5": ("tpe", "placebo_provider"), "A6": ("tpe", "llm_provider")}
 
 
 # ----------------------------------------------------------------------------
@@ -366,7 +367,7 @@ def run_arm(arm, seed, n, root: Path, mock=False, provider_module=None, provider
                optuna.samplers.TPESampler(seed=seed, n_startup_trials=N_STARTUP, constant_liar=True))
     study = optuna.create_study(direction="minimize", sampler=sampler)
     ev = Evaluator(root / "cache", mock)
-    start = {k: _env(k) for k in KNOBS} if arm == "A2E" else seed_bounds()
+    start = {k: _env(k) for k in KNOBS} if arm in ("A2E", "A6") else seed_bounds()
     bounds, version, update_idx, next_update = start, 0, 0, K
     rows, best, cum_cpu, cum_wall = [], float("inf"), 0.0, 0.0
     tf = out / "trials.jsonl"
