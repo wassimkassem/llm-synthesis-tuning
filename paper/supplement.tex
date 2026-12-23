@@ -201,9 +201,16 @@ each 3C database per view, and leaves the shipped flow unchanged). The search sp
 mapping before the first A5 run. Genus is deterministic in this setup: the reference rerun reproduced area and cell
 count exactly. Model calls are not: \nsameprompt{} pairs of byte-identical prompts produced proposals that differ in \samepromptdiff{}
 of eight ranges.
+\textbf{File locations.} Public repository: \texttt{github.com/wassimkassem/vertex-llm-synthesis-bounds}. Course folder:
+\texttt{/courses/ee6693/projects/2026/vertex}. In both: \texttt{paper/} (sources, generated macros, tables, figures),
+\texttt{analysis/} (five scripts; \texttt{reproduce.sh} runs them), \texttt{code/} (harness, proposers, Stage B),
+\texttt{data/runs/} (every trial and bounds update of A1--A5), \texttt{data/llm\_calls\_*.jsonl} (every model call),
+\texttt{data/stageb/} (both routing campaigns), \texttt{data/followup\_a6/} (A6), \texttt{presentation/} (slides).
+The course place-and-route flow is not included.
+
 \section*{S8. Follow-up arm A6 (LLM proposer from the envelope)}
 A6 was run after the project presentation with the code, seeds, cache and budget of the six original arms; only the
-starting bounds differ from A4. At equal seed the first \sixshared{} trials are those of A2E. \sixtrials{} trials,
+starting bounds differ from A4 (a three-line change to \texttt{tuner.py}, md5 519728bf). At equal seed the first \sixshared{} trials are those of A2E. \sixtrials{} trials,
 \sixnew{} new syntheses, \sixerrors{} tool errors, \sixups{} bounds updates, \sixfallbacks{} fallbacks. Every model call
 is logged in \texttt{llm\_calls\_A6\_s*.jsonl}.
 

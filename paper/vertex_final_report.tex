@@ -538,6 +538,20 @@ the model several times per update and act on agreement. The objective itself sh
 implementation flow before tuning: here a wire-free $J$ ranks routed designs at $\rho=\sbTrhoJ$ and underweights the
 transition limit.
 
+\textbf{Successes, lessons learned and remaining challenges.} \emph{What worked:} the controls. The space-size
+control (A2E), the placebo (A5) and the follow-up arm (A6) each changed the conclusion we would otherwise have drawn:
+without A2E the study would have compared proposers inside a handicapped space, without A5 we could not say that the
+model acts on report content, and without A6 the LLM's shortfall would have been blamed on the model instead of on its
+starting range. The shared cache and deterministic replay made 35 runs affordable (\nunique{} plus \sixnew{} syntheses for
+2100 trials) and let every run restart without repeating a synthesis or a model call. Logging every prompt and
+response made the placebo and the identical-prompt comparison possible after the fact. \emph{What we would do
+differently:} check the objective against the implementation flow before tuning, not after; a routed pilot of ten
+designs would have shown that the transition limit matters more than the synthesis objective says. We would also
+question the expert range first: two pilots already showed the best region at its edge, and we froze the range anyway to
+keep it honest. \emph{Remaining challenges:} one design and five seeds bound every claim; A6 is not routed; routing
+\sbn{} netlists twice cost more machine time than the tuning it evaluates, which is the obstacle to a routed objective;
+and a proposer that reasons from ten reports per window cannot yet justify exploring a level it has not seen.
+
 \textbf{Threats to validity.} \emph{External:} one design, one library. Innovus re-optimizes each netlist toward its own
 clock, so Stage B measures the netlist together with what the router made of it. \emph{Internal:} five seeds per arm; bootstrap
 intervals from five values are optimistic. The trust
@@ -565,7 +579,9 @@ integration, Stage B, production runs, the A6 follow-up, analysis and writing. X
 design (A5), first A3 draft.
 
 \textbf{Artifacts.} Harness, proposers, logs of every trial and model call, Stage B metrics, and the scripts that
-generate every table and figure in this paper are in the project folder.
+generate every table and figure in this paper are public at \texttt{github.com/\allowbreak wassimkassem/\allowbreak vertex-llm-synthesis-bounds}
+(\texttt{reproduce.sh} regenerates every number from \texttt{data/}), with a copy in the course folder
+\texttt{/courses/\allowbreak ee6693/\allowbreak projects/\allowbreak 2026/\allowbreak vertex}. The appendix (S7, S8) lists file locations and versions.
 
 \begin{thebibliography}{00}
 \scriptsize\setlength{\itemsep}{0pt}

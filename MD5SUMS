@@ -528,8 +528,8 @@ cf66aa5484e31f68c701c5742017832d  paper/img/volume.pdf
 9e47f8dede6b6e73c578da62b8a7c9eb  paper/stats2.tex
 46f6ef3fe3aa2a29f03c6e5c37841754  paper/stats3.tex
 f656429b47f5e0f9627414924e48887e  paper/stats_a6.tex
-5d6a906494dc28a709680560df3e5f72  paper/supplement.pdf
-61232682941d3202ad4342fba84a3322  paper/supplement.tex
+be5e3f817d75ff9bb486da525c3772b5  paper/supplement.pdf
+173268a9419f80d975f577eb26889027  paper/supplement.tex
 6a6fcbbb3a88e0ba7d3654d96e490bbc  paper/tables/a6_detail.tex
 251dd89a7be7b46bded3238edfb000fa  paper/tables/a6_seeds.tex
 0351947afbc1837d29980c1607f9e871  paper/tables/allbounds.tex
@@ -548,9 +548,9 @@ c9f406f709de1b65b21d871ed081b184  paper/tables/stageb.tex
 c3ecf926ba3d31fabdda212a6f43d0d2  paper/tables/stageb_designs.tex
 5d35a9bf8cd16cfa7af091ad500f604b  paper/tables/system_prompt.txt
 3aef51a0cf8ec00a4e45706d6e8c3058  paper/tables/ttt.tex
-298dbc640c96c8c312b543523895a79b  paper/vertex_final_report.pdf
-0ecfef96febfc3d7ee4df8c924d46a88  paper/vertex_final_report.tex
-5b3404c048d3aea3467f0e5b4ba14f8b  paper/vertex_final_report_with_appendix.pdf
+e63ad99912c8cb5ecc89a56243b8f549  paper/vertex_final_report.pdf
+2e3d4c4b1cd6facb913945be618dfd66  paper/vertex_final_report.tex
+0c659b97dd6294530025d65767e339d1  paper/vertex_final_report_with_appendix.pdf
 35412196e1f89c20ab644d49e169382e  presentation/vertex_final_presentation.pdf
 211e2eea9d1fd4862221551b70008cb5  presentation/vertex_final_presentation.pptx
 6bcf83f3f32e192a4db6243b2700ae30  reproduce.sh
