@@ -4,7 +4,7 @@
 
 **A controlled study of LLM-proposed bounds for synthesis-parameter tuning**
 
-Wassim Kassem and Xingcan Chen · Department of Electrical Engineering, Columbia University · EECS E6693, Fall 2026
+Wassim Kassem and Xingcan Chen
 
 [Paper with appendix](paper/vertex_final_report_with_appendix.pdf) · [Paper only](paper/vertex_final_report.pdf) · [Appendix only](paper/supplement.pdf) · [Slides (PDF)](presentation/vertex_final_presentation.pdf) · [Slides (PowerPoint)](presentation/vertex_final_presentation.pptx)
 
@@ -222,11 +222,10 @@ Genus is deterministic in this setup, and a restart replays every finished trial
 ## Citation
 
 ```bibtex
-@techreport{kassem2026searchspace,
+@misc{kassem2026searchspace,
   title       = {When the Search Space Is the Problem: A Controlled Study of {LLM}-Proposed Bounds for Synthesis-Parameter Tuning},
   author      = {Kassem, Wassim and Chen, Xingcan},
-  institution = {Columbia University, Department of Electrical Engineering},
-  note        = {Course project report, EECS E6693},
+  note        = {Project report},
   year        = {2026}
 }
 ```
