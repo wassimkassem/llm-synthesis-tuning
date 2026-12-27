@@ -1,6 +1,6 @@
 5fcd41e456e734865703c4f13eb79413  .gitignore
 b5e9fac114ec0876583f0c898f759a01  CITATION.cff
-8c6c66d02b923b6e413e9e9893bc6d5c  README.md
+9994bed589dac6e8c96be1215f64fc8b  README.md
 f5aab8a25773b33a235a829327b31ed0  analysis/analyze.py
 2c8c36b62775bc5af08521565fadd476  analysis/analyze_a6.py
 790a73a7e7ae5e658eac58c633c5f980  analysis/analyze_extra.py
@@ -510,9 +510,7 @@ f839e0f2727b19bc151277257888a73f  docs/figures/fig_convergence.png
 5e8c5ab8bc34b874616fe2b91d1928eb  docs/figures/fig_knobs.png
 2672c3267a103e03d004bcbed631a10c  docs/figures/fig_landscape.png
 27b513af2f56099f0fe916cd3105c890  docs/figures/fig_stageb.png
-249b2439e2ad7cc272366f393ebcaf7d  docs/slides/slide-01.png
 335cf736f6cf0e4a3f809027fd7d9b9e  docs/slides/slide-05.png
-4f10587829f7eabcde4505c7fe84bc6a  docs/slides/slides-montage.png
 42b5da98a9771e6b010c759cfe94af9d  paper/img/a6.pdf
 9709683954487674c52d7fb1106f2e5f  paper/img/bounds.pdf
 67d80280a2c71550fdc7b084414bfa47  paper/img/curves.pdf
@@ -528,8 +526,8 @@ cf66aa5484e31f68c701c5742017832d  paper/img/volume.pdf
 9e47f8dede6b6e73c578da62b8a7c9eb  paper/stats2.tex
 46f6ef3fe3aa2a29f03c6e5c37841754  paper/stats3.tex
 f656429b47f5e0f9627414924e48887e  paper/stats_a6.tex
-746d535becb04e35b7f9fdae333ff175  paper/supplement.pdf
-d8c4182a181d0bd4f5616f59dc7eac0c  paper/supplement.tex
+a53fc5f9453529754f192479b3ba185c  paper/supplement.pdf
+5dee79b1b03b44e021df1cbdf222c315  paper/supplement.tex
 6a6fcbbb3a88e0ba7d3654d96e490bbc  paper/tables/a6_detail.tex
 251dd89a7be7b46bded3238edfb000fa  paper/tables/a6_seeds.tex
 0351947afbc1837d29980c1607f9e871  paper/tables/allbounds.tex
@@ -550,8 +548,6 @@ c3ecf926ba3d31fabdda212a6f43d0d2  paper/tables/stageb_designs.tex
 3aef51a0cf8ec00a4e45706d6e8c3058  paper/tables/ttt.tex
 60aa3ef8fefec6f5b2511585e6e3553c  paper/vertex_final_report.pdf
 145501ba23312dc10aa219d4d4084f22  paper/vertex_final_report.tex
-31a6cd4adee262fb98145b513cefe91e  paper/vertex_final_report_with_appendix.pdf
-35412196e1f89c20ab644d49e169382e  presentation/vertex_final_presentation.pdf
-211e2eea9d1fd4862221551b70008cb5  presentation/vertex_final_presentation.pptx
+ebf1e63c7721ade1d591d9c45df7c427  paper/vertex_final_report_with_appendix.pdf
 6bcf83f3f32e192a4db6243b2700ae30  reproduce.sh
 190ea7bc7648d0d1bedcdf4ae91eba7b  requirements.txt

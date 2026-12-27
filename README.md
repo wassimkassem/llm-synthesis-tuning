@@ -1,12 +1,10 @@
-<p align="center"><img src="docs/slides/slide-01.png" alt="When the search space is the problem" width="100%"></p>
-
 # When the Search Space Is the Problem
 
 **A controlled study of LLM-proposed bounds for synthesis-parameter tuning**
 
 Wassim Kassem and Xingcan Chen
 
-[Paper with appendix](paper/vertex_final_report_with_appendix.pdf) · [Paper only](paper/vertex_final_report.pdf) · [Appendix only](paper/supplement.pdf) · [Slides (PDF)](presentation/vertex_final_presentation.pdf) · [Slides (PowerPoint)](presentation/vertex_final_presentation.pptx)
+[Paper with appendix](paper/vertex_final_report_with_appendix.pdf) · [Paper only](paper/vertex_final_report.pdf) · [Appendix only](paper/supplement.pdf)
 
 ---
 
@@ -154,12 +152,6 @@ Cell area grows by 48 to 83% at TT and 84 to 166% with three corners for designs
 <p align="center"><img src="docs/figures/fig_knobs.png" alt="Marginal effects" width="100%"></p>
 <p align="center"><sub><b>Marginal effects</b> inside the seed range from random search (A1, 300 unique trials): median and interquartile range of J.</sub></p>
 
-### Slides
-
-<p align="center"><img src="docs/slides/slides-montage.png" alt="Four slides from the deck" width="100%"></p>
-
-The deck is 33 slides with speaker notes, a clickable per-arm explorer and a question board. The interactions work in PowerPoint's slideshow mode; the PDF is a static copy.
-
 ## Reproduce every number
 
 Everything in the paper and appendix is generated from `data/` by five scripts. No EDA tools are needed.
@@ -177,7 +169,6 @@ The scripts rewrite `paper/stats*.tex`, `paper/tables/`, `paper/img/` and `paper
 | Path | Contents |
 |---|---|
 | `paper/` | LaTeX sources, generated macros and tables, figures, `stageb_results.csv`, the paper and appendix PDFs, and the two combined |
-| `presentation/` | The final talk as PowerPoint and PDF |
 | `analysis/` | `analyze.py`, `analyze_extra.py`, `analyze_stageb.py`, `analyze_supp.py`, `analyze_a6.py` (follow-up arm and baseline table): every number, table and figure |
 | `code/stagea.py` | One Genus synthesis per configuration: Tcl and SDC generation, report parsing, the objective |
 | `code/tuner.py` | The six arms and A6 on Optuna TPE: batches of 4 with constant liar, shared cache, trust region, bounds log |
