@@ -5,9 +5,7 @@ type: report
 authors:
   - family-names: Kassem
     given-names: Wassim
-    affiliation: "Department of Electrical Engineering, Columbia University"
   - family-names: Chen
     given-names: Xingcan
-    affiliation: "Department of Electrical Engineering, Columbia University"
 date-released: 2026-12-10
-notes: "Course project report, EECS E6693, Columbia University, Fall 2026."
+notes: "Project report, Fall 2026."
