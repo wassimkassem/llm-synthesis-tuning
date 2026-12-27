@@ -1,6 +1,6 @@
 5fcd41e456e734865703c4f13eb79413  .gitignore
-deecc50932e0ddd5ec81d6ec02962992  CITATION.cff
-e8df059e614c4726416a647408fb7290  README.md
+b5e9fac114ec0876583f0c898f759a01  CITATION.cff
+8c6c66d02b923b6e413e9e9893bc6d5c  README.md
 f5aab8a25773b33a235a829327b31ed0  analysis/analyze.py
 2c8c36b62775bc5af08521565fadd476  analysis/analyze_a6.py
 790a73a7e7ae5e658eac58c633c5f980  analysis/analyze_extra.py
@@ -529,7 +529,7 @@ cf66aa5484e31f68c701c5742017832d  paper/img/volume.pdf
 46f6ef3fe3aa2a29f03c6e5c37841754  paper/stats3.tex
 f656429b47f5e0f9627414924e48887e  paper/stats_a6.tex
 be5e3f817d75ff9bb486da525c3772b5  paper/supplement.pdf
-173268a9419f80d975f577eb26889027  paper/supplement.tex
+2c519245e2227620c3fb74e14c1e193b  paper/supplement.tex
 6a6fcbbb3a88e0ba7d3654d96e490bbc  paper/tables/a6_detail.tex
 251dd89a7be7b46bded3238edfb000fa  paper/tables/a6_seeds.tex
 0351947afbc1837d29980c1607f9e871  paper/tables/allbounds.tex
@@ -549,7 +549,7 @@ c3ecf926ba3d31fabdda212a6f43d0d2  paper/tables/stageb_designs.tex
 5d35a9bf8cd16cfa7af091ad500f604b  paper/tables/system_prompt.txt
 3aef51a0cf8ec00a4e45706d6e8c3058  paper/tables/ttt.tex
 e63ad99912c8cb5ecc89a56243b8f549  paper/vertex_final_report.pdf
-2e3d4c4b1cd6facb913945be618dfd66  paper/vertex_final_report.tex
+f00528e67971c733854ffb5b6969dfc8  paper/vertex_final_report.tex
 0c659b97dd6294530025d65767e339d1  paper/vertex_final_report_with_appendix.pdf
 35412196e1f89c20ab644d49e169382e  presentation/vertex_final_presentation.pdf
 211e2eea9d1fd4862221551b70008cb5  presentation/vertex_final_presentation.pptx
